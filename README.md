@@ -116,6 +116,23 @@ Com o servidor em execução, acesse:
 - **ReDoc:** http://127.0.0.1:8000/redoc
 - **Health check:** http://127.0.0.1:8000/health
 
+## Demonstrações
+
+### Visão geral da API
+![Swagger geral](docs/images/01-swagger-geral.webp)
+
+### Autenticação
+![Rotas de autenticação](docs/images/02-auth.webp)
+
+### Cadastro de usuário
+![Cadastro](docs/images/03-register.webp)
+
+### Login
+![Login](docs/images/04-login.webp)
+
+### Gerenciamento de pedidos
+![Pedidos](docs/images/05-orders.webp)
+
 ## Testes
 
 Para executar os testes automatizados:
