@@ -66,8 +66,8 @@ def create_payment(
         order_id=order.id,
         amount=payment_data.amount,
         method=payment_data.method,
-        status="pago",
-        paid_at=datetime.now(timezone.utc)
+        status="pendente",
+        paid_at=None
     )
 
     try:
