@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrderFlow | Gestão de Pedidos</title>
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+    <div id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <h1>OrderFlow</h1>
+            <p>Entre na sua conta para continuar.</p>
+
+            <form id="loginForm">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" required>
+
+                <label for="password">Senha</label>
+                <input type="password" id="password" required>
+
+                <button type="submit">Entrar</button>
+                <p id="loginError"></p>
+            </form>
+        </div>
+    </div>
+    
+    <div class="layout">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>OrderFlow</h2>
+                <span>GESTÃO DE PEDIDOS</span>
+            </div>
+
+            <nav>
+                <p class="menu-label">MENU PRINCIPAL</p>
+
+                <a href="#" class="active" data-page="dashboard">Dashboard</a>
+                <a href="#" data-page="pedidos">Pedidos</a>
+                <a href="#" data-page="clientes">Clientes</a>
+                <a href="#" data-page="produtos">Produtos</a>
+                <a href="#" data-page="financeiro">Financeiro</a>
+                <a href="#" data-page="relatorios">Relatórios</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span>OrderFlow v1.0</span>
+                <button id="logoutButton">Sair da conta</button>
+            </div>
+        </aside>
+
+        <main class="content">
+            <div id="dashboardPage" class="page-section">
+            <div class="page-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Acompanhe o desempenho do seu negócio.</p>
+                </div>
+            </div>
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Total de pedidos</span>
+                    <h2 id="totalPedidos">2</h2>
+                    <small>Pedidos cadastrados</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Pedidos pendentes</span>
+                    <h2 id="pedidosPendentes">1</h2>
+                    <small>Aguardando preparo</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Faturamento</span>
+                    <h2 id="faturamento">R$ 200,00</h2>
+                    <small>Valor total dos pedidos</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Total recebido</span>
+                    <h2 id="totalRecebido">R$ 200,00</h2>
+                    <small>Pagamentos recebidos</small>
+                </div>
+
+            </section>
+        
+            <section class="recent-orders">
+                <div class="section-header">
+                    <div>
+                        <h2>Pedidos recentes</h2>
+                        <p>Acompanhe os últimos pedidos cadastrados.</p>
+                    </div>
+                    <a href="#">Ver todos</a>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Pedido</th>
+                                <th>Cliente ID</th>
+                                <th>Status</th>
+                                <th>Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentOrdersBody">
+                            <tr>
+                                <td colspan="4">Carregando pedidos...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            </div>
+
+            <div id="clientesPage" class="page-section" style="display: none;">
+                <div class="page-header">
+                    <div>
+                        <h1>Clientes</h1>
+                        <p>Gerencie os clientes do seu negócio.</p>
+                    </div>
+                </div>
+
+                <div id="clienteFormContainer" class="form-container" style="display: none;">
+                    <h2 id="clienteFormTitulo">Novo cliente</h2>
+                    
+                    <form id="clienteForm">
+                        <div class="form-group">
+                            <label for="clienteNome">Nome *</label>
+                            <input type="text" id="clienteNome" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="clienteEmail">E-mail</label>
+                            <input type="email" id="clienteEmail">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="clienteTelefone">Telefone</label>
+                            <input type="text" id="clienteTelefone">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="clienteEndereco">Endereço</label>
+                            <input type="text" id="clienteEndereco">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="salvarClienteButton" class="primary-button">
+                                Salvar cliente
+                            </button>
+
+                            <button type="button" id="cancelarClienteButton" class="secondary-button">Cancelar</button>
+                        </div>
+
+                        <p id="clienteFormError"></p>
+                    </form>
+                </div>
+                
+                <section class="recent-orders">
+                    <div class="section-header">
+                        <div>
+                            <h2>Seus clientes</h2>
+                            <p>Lista de clientes cadastrados.</p>
+                        </div>
+                    
+                        <button id="novoClienteButton" class="primary-button">
+                            + Novo Cliente
+                        </button>
+                    
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>E-mail</th>
+                                    <th>Telefone</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clientesTableBody">
+                                <tr>
+                                    <td colspan="3">Carregando clientes...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <div id="pedidosPage" class="page-section" style="display: none;">
+
+                <div class="page-header">
+                    <div>
+                        <h1>Pedidos</h1>
+                        <p>Gerencie os pedidos do seu negócio.</p>
+                    </div>
+                </div>
+                
+                <div id="pedidoFormContainer" class="form-container" style="display: none;">
+                    <h2>Novo pedido</h2>
+
+                    <form id="pedidoForm">
+                        <div class="form-group">
+                            <label for="pedidoCliente">Cliente *</label>
+                            <select id="pedidoCliente" required>
+                                <option value="">Selecione um cliente</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pedidoProduto">Produto *</label>
+                            <select id="pedidoProduto" required>
+                                <option value="">Selecione um produto</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pedidoQuantidade">Quantidade *</label>
+                            <input type="number" id="pedidoQuantidade" min="1" value="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pedidoObservacoes">Observações</label>
+                            <input type="text" id="pedidoObservacoes">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="primary-button">
+                                Criar pedido
+                            </button>
+
+                            <button type="button" id="cancelarPedidoButton" class="secondary-button">
+                                Cancelar
+                            </button>
+                        </div>
+
+                        <p id="pedidoFormError"></p>
+                    </form>
+                </div>
+
+                <section class="recent-orders">
+                    <div class="section-header">
+                        <div>
+                            <h2>Seus pedidos</h2>
+                            <p>Lista de pedidos cadastrados.</p>
+                        </div>
+
+                        <button id="novoPedidoButton" class="primary-button">
+                            + Novo pedido
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Número</th>
+                                    <th>Cliente</th>
+                                    <th>Status</th>
+                                    <th>Total</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="pedidosTableBody">
+                                <tr>
+                                    <td colspan="5">Carregando pedidos...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+
+                        <div id="produtosPage" class="page-section" style="display: none;">
+                <div class="page-header">
+                    <div>
+                        <h1>Produtos</h1>
+                        <p>Gerencie os produtos e o estoque do seu negócio.</p>
+                    </div>
+                </div>
+
+                <div id="produtoFormContainer" class="form-container" style="display: none;">
+                    <h2 id="produtoFormTitulo">Novo produto</h2>
+
+                    <form id="produtoForm">
+                        <div class="form-group">
+                            <label for="produtoNome">Nome *</label>
+                            <input type="text" id="produtoNome" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="produtoDescricao">Descrição</label>
+                            <input type="text" id="produtoDescricao">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="produtoPreco">Preço *</label>
+                            <input type="number" id="produtoPreco" min="0" step="0.01" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="produtoEstoque">Estoque *</label>
+                            <input type="number" id="produtoEstoque" min="0" step="1" required>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="salvarProdutoButton" class="primary-button">
+                                Salvar produto
+                            </button>
+
+                            <button type="button" id="cancelarProdutoButton" class="secondary-button">
+                                Cancelar
+                            </button>
+                        </div>
+
+                        <p id="produtoFormError"></p>
+                    </form>
+                </div>
+
+                <section class="recent-orders">
+                    <div class="section-header">
+                        <div>
+                            <h2>Seus produtos</h2>
+                            <p>Lista de produtos cadastrados.</p>
+                        </div>
+
+                        <button id="novoProdutoButton" class="primary-button">
+                            + Novo Produto
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Produto</th>
+                                    <th>Preço</th>
+                                    <th>Estoque</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="produtosTableBody">
+                                <tr>
+                                    <td colspan="4">Carregando produtos...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+        </main>
+
+
+    </div>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

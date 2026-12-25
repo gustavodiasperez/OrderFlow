@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from backend.app.core.limiter import limiter
+from fastapi.middleware.cors import CORSMiddleware
 
 from backend.app.routers.auth import router as auth_router
 
@@ -22,6 +23,15 @@ app = FastAPI(
     description="Sistema de gerenciamento de pedidos para pequenos negócios",
     version="1.0.0"
 )
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://127.0.0.1:5500"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 app.state.limiter = limiter
 
 app.add_exception_handler(
