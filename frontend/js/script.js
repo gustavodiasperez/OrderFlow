@@ -1,4 +1,4 @@
-const API_URL = "https://orderflow-5p64.onrender.com/";
+const API_URL = "https://orderflow-5p64.onrender.com";
 
 document.getElementById("loginForm").addEventListener("submit", async (event) => {
     event.preventDefault();
