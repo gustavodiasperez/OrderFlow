@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://orderflow-5p64.onrender.com/";
 
 document.getElementById("loginForm").addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -720,3 +720,35 @@ document.getElementById("pedidoForm").addEventListener("submit", async (event) =
         errorElement.textContent = error.message;
     }
 });
+
+async function atualizarStatusPedido(pedidoId, novoStatus) {
+    const token = localStorage.getItem("orderflow_token");
+
+    try {
+        const resposta = await fetch(`${API_URL}/orders/${pedidoId}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                status: novoStatus
+            })
+        });
+
+        const data = await resposta.json();
+
+        if (!resposta.ok) {
+            throw new Error(data.detail || "Erro ao atualizar status.");
+        }
+
+        await carregarPedidos();
+        await carregarDashboard();
+
+        alert("Status do pedido atualizado!");
+
+    } catch (error) {
+        alert(error.message);
+        await carregarPedidos();
+    }
+}
